@@ -17,3 +17,38 @@ npm run watch
 # Build Electrux for distribution.
 npm run build
 ```
+
+# Commands
+
+## Compile to JavaScript code
+
+```bash
+npm run compile [module]
+```
+
+``[module]``: The module to compile.
+
+| Choice   | Description                         |
+| -------- | ----------------------------------- |
+| main     | The code for the main process.      |
+| preload  | The code for the preload scripts.   |
+| renderer | The code for the renderer process.  |
+| all      | All of the above modules. (Default) |
+
+## Options
+
+| Option      | Description                                                                             | Type        | Default Value |
+|-------------|-----------------------------------------------------------------------------------------|-------------|---------------|
+| ``--watch`` | Spins up a Web Dev Server (using the package.json configuration) for the renderer code. | ``boolean`` | ``false``     |
+
+## Start Electron
+
+```bash
+npm run start
+```
+## Options
+
+| Option      | Description | Type | Default Value |
+|-------------|-----------------------------------------------------------------|-------------|-----------|
+| ``--watch`` | Connects to the Webpack Dev Server to get the renderer content. | ``boolean`` | ``false`` |
+| ``--entry`` | Specifies the path to entry JavaScript file for Electron.       | ``string``  | ``config.electrux.modes.*.entry`` value (depending on environment) in ``package.json`` |
