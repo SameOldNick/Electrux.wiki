@@ -35,7 +35,7 @@ npm run compile [module]
 | renderer | The code for the renderer process.  |
 | all      | All of the above modules. (Default) |
 
-## Options
+### Options
 
 | Option      | Description                                                                             | Type        | Default Value |
 |-------------|-----------------------------------------------------------------------------------------|-------------|---------------|
@@ -46,7 +46,7 @@ npm run compile [module]
 ```bash
 npm run start
 ```
-## Options
+### Options
 
 | Option      | Description | Type | Default Value |
 |-------------|-----------------------------------------------------------------|-------------|-----------|
