@@ -1,3 +1,5 @@
+# Commands
+
 ```bash
 # Compile all modules for development mode.
 npm run compile:dev
@@ -17,8 +19,6 @@ npm run watch
 # Build Electrux for distribution.
 npm run build
 ```
-
-# Commands
 
 ## Compile to JavaScript code
 
