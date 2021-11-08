@@ -1,33 +1,50 @@
 # package.json
 
-```json
+```javascript
 {
     "config": {
         "electrux": {
+            /* Contains all the configuration options for Electrux. */
             "modes": {
+                /* The configuration options for the different modes (``dev``, ``prod``, and ``watch``). */
                 "dev": {
+                    /* The path to the entry JavaScript code (relative to the Electrux project folder) for when Electron is started in development mode. 
+                       This can be overridden with the ``--entry`` command line option. */
                     "entry": "build/dev/main.js",
+                    /* The path to the folder (relative to the Electrux project folder) of where to store the generated JavaScript code for development mode. */
                     "outDir": "./build/dev"
                 },
 
                 "prod": {
+                    /* The path to the entry JavaScript code (relative to the Electrux project folder) for when Electron is started in production mode. This can be overridden with the ``--entry`` command line flag. */
                     "entry": "build/prod/main.js",
+                    /* The path to the folder (relative to the Electrux project folder) of where to store the generated JavaScript code for production mode. */
                     "outDir": "./build/prod"
                 },
                 "watch": {
+                    /* Configuration options for the Webpack Dev Server.
+                       See https://webpack.js.org/configuration/dev-server/ for a list of available options. */
                     "webpackConfig": {
                         "host": "127.0.0.1",
                         "https": false,
                         "port": 8888
                     },
+                    /* The URL of the Webpack Dev Server.
+                       If the ``--watch`` command line flag is set, this URL will be used instead of the ``modules.renderer.outDir`` and ``modules.renderer.htmlOutput`` settings. */
                     "baseUrl": "http://127.0.0.1:8888"
                 }
             },
             "modules": {
                 "main": {
+                    /* The path to the Webpack configuration file (relative to the root of the project folder) for the main process.
+                       Configuration options in the file are merged with the base Webpack configuration for the main process. */
                     "webpackPath": "./webpack.main.config.ts",
+                    /* The path to the entry TypeScript file (relative to the root of the project folder). */
                     "entry": "./src/main/index.ts",
+                    /* The directory to store the generated JavaScript file(s). This is relative to the ``outDir`` for the current mode (development or production). */
                     "outDir": "./",
+                    /* Path to the ``tsconfig.json`` file to use for the main TypeScript files.
+                       This is used as the ``configFile`` for the [Webpack ts-loader Module](https://github.com/TypeStrong/ts-loader) and the [TSConfig Paths Webpack Plugin](https://www.npmjs.com/package/tsconfig-paths-webpack-plugin). */
                     "tsConfigPath": "./src/main/tsconfig.json"
                 },
                 "preload": {
@@ -51,54 +68,6 @@
     }
 }
 ```
-
-## electrux
-
-Contains all the configuration options for Electrux.
-
-### modes
-
-The configuration options for the different modes (``dev``, ``prod``, and ``watch``).
-
-#### dev
-
-The configuration options for the development mode.
-
-| Key | Type | Description |
-|-|-|-|
-| ``entry`` | string | The path to the entry JavaScript code (relative to the Electrux project folder) for when Electron is started in development mode. This can be overridden with the ``--entry`` command line option.  |
-| ``outDir`` | string | The path to the folder (relative to the Electrux project folder) of where to store the generated JavaScript code for development mode. |
-
-#### prod
-
-| Key | Type | Description |
-|-|-|-|
-| ``entry`` | string | The path to the entry JavaScript code (relative to the Electrux project folder) for when Electron is started in production mode. This can be overridden with the ``--entry`` command line flag.  |
-| ``outDir`` | string | The path to the folder (relative to the Electrux project folder) of where to store the generated JavaScript code for production mode. |
-
-#### watch
-
-| Key | Type | Description |
-|-|-|-|
-| ``webpackConfig`` | object | Configuration options for the Webpack Dev Server. See the [Webpack DevServer documentation](https://webpack.js.org/configuration/dev-server/) for a list of available options. |
-| ``baseUrl`` | string | The URL of the Webpack Dev Server. If the ``--watch`` command line flag is set, this URL will be used instead of the ``modules.renderer.outDir`` and ``modules.renderer.htmlOutput`` settings. |
-
-### modules
-
-The configuration options for compiling the code for the main, preload, and renderer side of Electron.
-
-#### main
-
-| Key | Type | Description |
-|-|-|-|
-| ``webpackPath`` | string | The path to the Webpack configuration file (relative to the root of the project folder) for the main process. Configuration options in the file are merged with the base Webpack configuration for the main process.  |
-| ``entry`` | string | The path to the entry TypeScript file (relative to the root of the project folder).  |
-| ``outDir`` | string | The directory to store the generated JavaScript file(s). This is relative to the ``outDir`` for the current mode (development or production). |
-| ``tsConfigPath`` | string | Path to the ``tsconfig.json`` file to use for the main TypeScript files. This is used as the ``configFile`` for the [Webpack ts-loader Module](https://github.com/TypeStrong/ts-loader) and the [TSConfig Paths Webpack Plugin](https://www.npmjs.com/package/tsconfig-paths-webpack-plugin). |
-
-#### preload
-
-#### renderer
 
 # Webpack Configuration
 
