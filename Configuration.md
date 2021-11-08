@@ -152,7 +152,7 @@ Configuration options set in the Webpack file (located at the path set in ``pack
 
 | Constant | Description |
 |-|-|
-| ``ELECTRUX_ENV`` | The environment the TypeScript was compiled under (``development`` or ``production``) |
+| ``ELECTRUX_ENV`` | The environment the TypeScript was compiled under (either ``development`` or ``production``) |
 | ``ELECTRUX_DEV_URL`` | Either the Webpack Dev Server URL or the relative path to the renderer development JavaScript file. This URL is intended to be loaded by an Electron ``BrowserWindow`` object when in development mode. |
 | ``ELECTRUX_PROD_URL`` | The relative path to the renderer production JavaScript file. This URL is intended to be loaded by an Electron ``BrowserWindow`` object when in production mode. |
 | ``ELECTRUX_PRELOAD*`` | The path to the preload JavaScript files (relative to the ``modules.preload.outDir`` value in the package.json file) for each Electron ``BrowserWindow`` object. If a string is set as the ``modules.preload.entry`` option in package.json, only the ``ELECTRUX_PRELOAD`` constant is generated. Otherwise, ELECTRUX_PRELOAD_XYZ (where XYZ is the entry name in upper-case) constant(s) are defined. |
