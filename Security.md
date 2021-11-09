@@ -17,3 +17,7 @@ It's recommended that developers enable context isolation for browser window's a
 ## Updates
 
 One of Electron's security recommendations is using the latest version. Since Electrux is a boilerplate, the version of Electron used when a new project is started will eventually become outdated. Therefore, it's your responsibility to ensure Electron (and any other packages) are kept up to date.
+
+# Reporting Vulnerabilties
+
+See the [Electrux Security Policy](https://github.com/little-apps/Electrux/security/policy) for information on reporting vulnerabilities.
