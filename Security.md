@@ -14,4 +14,6 @@ Electrux follows the context isolation features for Electron to ensure that secu
 
 It's recommended that developers enable context isolation for browser window's and don't do things such as exposing the ``ipcRenderer.send`` method to the renderer. Please see the [Electron documentation on Context Isolation](https://www.electronjs.org/docs/latest/tutorial/context-isolation) for more information.
 
+## Updates
 
+One of Electron's security recommendations is using the latest version. Since Electrux is a boilerplate, the version of Electron used when a new project is started will eventually become outdated. Therefore, it's your responsibility to ensure Electron (and any other packages) are kept up to date.
