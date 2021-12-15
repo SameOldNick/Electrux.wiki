@@ -77,8 +77,6 @@ export default class XYZWindow extends BaseWindow {
   3. Add the class to the exports in the file located at ``src\main\windows\index.ts``. This is needed in order for the class to be recognized by Electrux.
 
 ```typescript
-import MainWindow from '@main/windows/MainWindow';
-import SettingsWindow from '@main/windows/SettingsWindow';
 import XYZWindow from '@main/windows/XYZWindow';
 
 export {
