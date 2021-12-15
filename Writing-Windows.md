@@ -1,6 +1,6 @@
 To create a new Electron window: 
 
-  1. Create a file in the ``src\main\windows`` folder called ``XYZWindow.ts``.
+  1. Create a file in the ``src\main\windows`` folder called ``XYZWindow.ts`` (where XYZ is the intended name of the window).
 
   2. In the created file, declare a class that extends the ``BaseWindow`` class (located at ``src\main\windows\BaseWindow.ts``) and:
 
