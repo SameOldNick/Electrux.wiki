@@ -100,7 +100,6 @@
 
           /*
            * Path to the entry point(s) (relative to the root of the project folder) for the preload script(s).
-           * This can be a single string or an object for multiple preload scripts.
            */
           "entry": {
             "main": "./src/preload/main.ts"
