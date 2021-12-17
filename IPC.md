@@ -47,11 +47,13 @@ Multiple window/module IPC handlers can also be exposed to the renderer process:
 contextBridge.exposeInMainWorld('electron', createExposures(ipcs, 'xyz', 'main');
 ```
 
+In the above, the API key is "electron" which means the generated exposures are accessible from ``window.electron`` variable in the renderer process. If you intend to use another API key, make sure the key in the ``Window`` interface is updated as explained in Performing IPC Calls below.
+
 # Attaching to IPC Calls
 
 Attaching to an IPC call is done using the provided ``attach`` Electrux function. It takes in the IPC handler key (in dot case) and a callback. The callback accepts the same arguments as the ``listener`` parameter for [ipcMain.on](https://www.electronjs.org/docs/latest/api/ipc-main#ipcmainonchannel-listener) and [ipcRenderer.on](https://www.electronjs.org/docs/latest/api/ipc-renderer#ipcrendereronchannel-listener), with the only difference being the ``event`` can be either a [``IpcMainEvent``](https://www.electronjs.org/docs/latest/api/ipc-main#ipcmainevent-object) or [``IpcRendererEvent``](https://www.electronjs.org/docs/latest/api/structures/ipc-renderer-event) (depending on if the handler was attached to the main or renderer process).
 
-The following attaches a method to the ``xyz.doSomething`` IPC listener, which displays a message box when called.
+The following attaches a method to the ``xyz.doSomething`` IPC listener, which displays a message when called.
 
 ```typescript
 import { dialog } from "electron";
@@ -67,10 +69,40 @@ export default class XYZWindow extends BaseWindow {
 
     // ...
 
-    public displayMessage() {
-        dialog.showMessageBox({ message: 'Hello! 👋' });
+    public displayMessage(event?: IpcMainEvent | IpcRendererEvent, ...args: any[]) {
+        const [message] = args;
+        dialog.showMessageBox({ message });
     }
 }
 ```
 
 # Performing IPC Calls
+
+Since Electrux is built in TypeScript, the IPC call will need to be defined in the renderer before we can call it in the renderer. To do this, add the exposure to the ``IElectronAPI`` interface in the ``src\renderer\typings\electronapi.d.ts`` file. If the IPC listener is expecting any arguments, those will need to be declared as well.
+
+The following declares the typings for the ``window.electron.xyz.doSomething`` IPC exposure.
+
+```typescript
+export interface IElectronAPI {
+    // ...
+    xyz: {
+        // Since a message is expected in main, it is defined as an argument.
+        doSomething: (message: string) => void;
+    };
+}
+
+declare global {
+    interface Window {
+        // The key will need to be changed if another API key besides "electron" is used by contextBridge.exposeInMainWorld().
+        electron: IElectronAPI;
+    }
+}
+```
+
+This will allow the IPC exposure to be fired anywhere in the TypeScript code for the renderer.
+
+A message can be displayed by performing a method call (like the one below) somewhere in your React components:
+
+```typescript
+window.electron.xyz.doSomething('Hello 👋');
+```
