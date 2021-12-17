@@ -49,7 +49,7 @@ contextBridge.exposeInMainWorld('electron', createExposures(ipcs, 'xyz', 'main')
 
 In the above, the API key is "electron" which means the generated exposures are accessible from ``window.electron`` variable in the renderer process. If you intend to use another API key, make sure the key in the ``Window`` interface is updated as explained in Performing IPC Calls below.
 
-# Attaching to IPC Calls
+# Attaching to IPC Handlers
 
 Attaching to an IPC call is done using the provided ``attach`` Electrux function. It takes in the IPC handler key (in dot case) and a callback. The callback accepts the same arguments as the ``listener`` parameter for [ipcMain.on](https://www.electronjs.org/docs/latest/api/ipc-main#ipcmainonchannel-listener) and [ipcRenderer.on](https://www.electronjs.org/docs/latest/api/ipc-renderer#ipcrendereronchannel-listener), with the only difference being the ``event`` can be either a [``IpcMainEvent``](https://www.electronjs.org/docs/latest/api/ipc-main#ipcmainevent-object) or [``IpcRendererEvent``](https://www.electronjs.org/docs/latest/api/structures/ipc-renderer-event) (depending on if the handler was attached to the main or renderer process).
 
