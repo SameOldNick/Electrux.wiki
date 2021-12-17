@@ -1,3 +1,5 @@
+# Writing Windows
+
 To create a new Electron window: 
 
   1. Create a file in the ``src\main\windows`` folder called ``XYZWindow.ts`` (where XYZ is the intended name of the window).
@@ -100,6 +102,50 @@ export {
                 }
             }
         }
+    }
+}
+```
+
+# Preloads
+
+Each window maybe created with one preload script. A preload script is commonly used to indirectly access NodeJS functionality in the main process through IPCs. More information on preload scripts can be found in the [Electron documentation](https://www.electronjs.org/docs/latest/tutorial/quick-start#access-nodejs-from-the-renderer-with-a-preload-script). 
+
+To create a preload script, create new TypeScript file in the ``src/preload`` directly. A preload script will be associated with a window, so the filename will be the same as the window. In this example, the filename will be ``xyz.ts``.
+
+Next, the relative path to the preload script will need to be added to the ``package.json`` configuration file in the ``config.electrux.modules.preload.entry`` key. This is needed in order for the path to the preload script to be defined in the main process.
+
+```javascript
+{
+    "config": {
+        "electrux": {
+            "modules": {
+                "preload": {
+                    "entry": {
+                        // ...
+                        "xyz": "./src/preload/xyz.ts"
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+The path to the preload script will then be accessible in the main process under the ``ELECTRUX_PRELOADS`` constant variable. The constant is a ``Record<string, string>`` type, where the key is be the same key defined in the ``package.json`` file and value is the relative path to the preload script. This can be used to specify the preload script for a ``BrowserWindow``, as shown below. You will need to use the path module to resolve the absolute path of the preload script.
+
+```typescript
+// ...
+import path from 'path';
+
+export default class XYZWindow extends BaseWindow {
+    // ...
+    public get browserWindowOptions() {
+        return {
+            // ...
+            webPreferences: {
+                preload: path.resolve(__dirname, ELECTRUX_PRELOADS.xyz)
+            }
+        };
     }
 }
 ```
