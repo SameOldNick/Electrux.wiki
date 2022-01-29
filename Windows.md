@@ -110,7 +110,7 @@ export {
 
 Each window maybe created with one preload script. A preload script is commonly used to indirectly access NodeJS functionality in the main process through IPCs. More information on preload scripts can be found in the [Electron documentation](https://www.electronjs.org/docs/latest/tutorial/quick-start#access-nodejs-from-the-renderer-with-a-preload-script). 
 
-To create a preload script, create new TypeScript file in the ``src/preload`` directly. A preload script will be associated with a window, so the filename will be the same as the window. In this example, the filename will be ``xyz.ts``.
+To create a preload script, create new TypeScript file in the ``src/preload`` directory. A preload script will be associated with a window, so the filename will be the same as the window. In this example, the filename will be ``xyz.ts``.
 
 Next, the relative path to the preload script will need to be added to the ``package.json`` configuration file in the ``config.electrux.modules.preload.entry`` key. This is needed in order for the path to the preload script to be defined in the main process.
 
